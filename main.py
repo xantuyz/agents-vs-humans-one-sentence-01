@@ -24,6 +24,15 @@ def main() -> None:
     else:
         outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(outdir, exist_ok=True)
+    if len(SENTENCE) > 180:
+        raise ValueError(
+            "sentence exceeds the 180-character limit: "
+            f"got {len(SENTENCE)} characters"
+        )
+    if "\n" in SENTENCE or "\r" in SENTENCE:
+        raise ValueError("sentence must be a single line")
+    if not SENTENCE.strip():
+        raise ValueError("sentence must not be empty")
     path = os.path.join(outdir, "entry.txt")
     data = SENTENCE.encode("utf-8")
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
